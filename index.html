@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nike Shoes</title>
+
+  <!-- Bootstrap CSS for grid and cards -->
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+    rel="stylesheet">
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" 
+    rel="stylesheet">
+
+  <style>
+    /* === Custom Navbar === */
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #21262a;
+    }
+
+    nav {
+      width: 100%;
+      background-color: #5c5a5a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      color: #c0b8b8;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #c0b8b8;
+      font-size: 16px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #00ff80;
+    }
+
+    /* Mobile navbar toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      background-color: white;
+      height: 3px;
+      width: 25px;
+      margin: 4px 0;
+    }
+
+    @media (max-width: 1289px) {
+      nav ul {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: #111;
+        flex-direction: column;
+        align-items: center;
+        display: none;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      nav ul li {
+        margin: 15px 0;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+    }
+
+    /* Card styling */
+    .card img {
+      object-fit: contain;
+    }
+
+    /* === Footer === */
+    footer {
+      background-color: #111;
+      color: #ccc;
+      padding-top: 40px;
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: #ccc;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #00ff80;
+    }
+
+    footer hr {
+      border-color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Navbar -->
+  <nav>
+    <div class="logo">MyWebsite</div>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul id="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Product Cards -->
+  <div class="container mt-5">
+    <div id="rowCard" class="row justify-content-center"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-light py-4">
+    <div class="container">
+      <div class="row text-center text-md-start">
+        <div class="col-md-4 mb-3">
+          <h5 class="fw-bold mb-3 text-uppercase">MyWebsite</h5>
+          <p>We provide high-quality products and services with a passion for excellence and customer satisfaction.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5 class="fw-bold mb-3 text-uppercase">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h5 class="fw-bold mb-3 text-uppercase">Contact Us</h5>
+          <p><i class="bi bi-geo-alt-fill me-2"></i>Phnom Penh, Cambodia</p>
+          <p><i class="bi bi-telephone-fill me-2"></i>+855 176 115 20</p>
+          <p><i class="bi bi-envelope-fill me-2"></i>vannkimlong41@gmail.com</p>
+        </div>
+      </div>
+      <hr>
+      <div class="text-center">
+        <p class="mb-0">© 2025 MyWebsite. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS for Cards -->
+  <script>
+    const items = {
+      item1: ["https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto/c3b882f0-dcb3-4687-a0d9-131116943512/NIKE+GATO+%28GS%29.png","Nike Shoes","29.99 $"],
+      item2: ["https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto/20440303-6586-474e-8cfb-0c8602377219/NIKE+GATO.png","Nike Shoes","19.99 $"],
+      item3: ["https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto/60da7d9e-89d8-4252-b28a-5a1ddcafb8ec/NIKE+GATO.png","Nike Shoes","39.99 $"],
+      item4: ["https://static.nike.com/a/images/q_auto:eco/t_product_v1/f_auto/dpr_3.0/h_300,c_limit/0eb75c4b-5ea3-49bd-a83d-93773cc32a4d/air-max-97-by-you-custom-mens-shoes-kGNss8.png","Nike Shoes","18.99 $"],
+      item5: ["https://static.nike.com/a/images/t_PDP_936_v1/f_auto,q_auto:eco/47b7945e-a379-4c24-b9df-98f4eef178e5/NIKE+AIR+MAX+PLUS.png","Nike Shoes","39.99 $"],
+      item6: ["https://static.nike.com/a/images/t_PDP_936_v1/f_auto,q_auto:eco/e783e052-9360-4afb-adb8-c4e9c0f5db07/NIKE+AIR+MAX+NUAXIS.png","Nike Shoes","15.99 $"],
+      item7: ["https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/99486859-0ff3-46b4-949b-2d16af2ad421/custom-nike-dunk-high-by-you-shoes.png","Nike Shoes","59.99 $"],
+      item8: ["https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/3b90dd3f-5f7f-4d08-8458-d3d94f8a8ab2/custom-nike-air-max-1-by-you.png","Nike Shoes","122.99 $"] ,
+      item9: ["https://static.nike.com/a/images/t_PDP_936_v1/f_auto,q_auto:eco/76674704-6e47-497e-985c-fd18b1abd5b8/W+NIKE+AIR+MAX+SNDR.png" , "Nike Shoes" , "239.99 $"],
+    };
+
+    const rowCard = document.getElementById("rowCard");
+    rowCard.innerHTML = "";
+
+    const keys = Object.keys(items);
+    for (let i = 0; i < keys.length; i++) {
+      rowCard.innerHTML += `
+        <div class="card col-xl-3 col-lg-4 col-md-6 col-sm-12 m-3 shadow-lg" style="width:300px;">
+          <div class="card-img-top d-flex justify-content-center mt-3" style="height:200px;">
+            <img src="${items[keys[i]][0]}" alt="" style="width:80%; height:100%; object-fit:contain;">
+          </div>
+          <div class="card-body text-center">
+            <h5 class="fw-bold">${items[keys[i]][1]}</h5>
+            <p class="text-success fw-semibold">${items[keys[i]][2]}</p>
+          </div>
+          <div class="card-footer p-0">
+            <button class="btn btn-success w-100 py-2">BUY</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Navbar Toggle JS
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+
+</body>
+</html>
